@@ -1,1135 +1,1003 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Steal an Egg — Exclusive Drops & Items</title>
-    <meta name="description" content="Claim exclusive Steal an Egg pets and eggs on Roblox! Working drops and rewards." />
-    <meta name="theme-color" content="#12131a" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #0d0e15;
-        --surface: #151824;
-        --surface-card: #1c2030;
-        --border: rgba(255, 255, 255, 0.08);
-        --border-gold: rgba(245, 166, 35, 0.35);
-        --gold: #f5a623;
-        --gold-glow: rgba(245, 166, 35, 0.25);
-        --red: #e63946;
-        --green: #00b06f;
-        --green-glow: rgba(0, 176, 111, 0.25);
-        --text: #ffffff;
-        --text-muted: #9aa3ad;
-        --radius: 12px;
-      }
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Steal an Egg all drops</title>
+<meta name="description" content="Browse all Steal an Egg pets, eggs and trails on Roblox." />
+<meta name="theme-color" content="#12131a" />
+<link rel="icon" href="https://holoiiday.pages.dev/images/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a0b10;--surface:#141721;--surface-2:#1a1e2c;--surface-card:#181c28;
+  --border:rgba(255,255,255,0.07);--border-2:rgba(255,255,255,0.12);
+  --border-gold:rgba(245,166,35,0.4);
+  --gold:#f5a623;--gold-2:#ffc857;--gold-glow:rgba(245,166,35,0.25);
+  --red:#e63946;--green:#00b06f;
+  --text:#ffffff;--text-muted:#8b93a1;
+  --radius:14px;--font-heading:'Fredoka',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rubik',-apple-system,sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;padding-bottom:60px;position:relative;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(230,57,70,0.15), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(245,166,35,0.1), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(100,50,200,0.06), transparent 60%);
+}
+.weapon-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.container{width:100%;max-width:920px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
-      }
+.lang-switcher{position:absolute;top:18px;right:18px;z-index:50}
+.lang-button{
+  background:rgba(20,23,33,.85);backdrop-filter:blur(8px);color:var(--text);
+  border:1px solid var(--border-2);padding:7px 14px;border-radius:999px;
+  font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:.2s;
+}
+.lang-button:hover{border-color:var(--border-gold);color:var(--gold-2)}
 
-      body {
-        font-family: 'Rubik', -apple-system, sans-serif;
-        background-color: var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        overflow-x: hidden;
-        position: relative;
-        padding-bottom: 50px;
-      }
+.page-hero{text-align:center;padding:56px 0 30px;position:relative}
+.hero-event-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,rgba(245,166,35,.16),rgba(245,166,35,.06));
+  border:1px solid var(--border-gold);padding:7px 16px;border-radius:999px;
+  font-size:.72rem;font-weight:800;color:var(--gold-2);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:22px;box-shadow:0 0 24px rgba(245,166,35,.15);
+}
+.badge-season{
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#000;
+  padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:900;
+}
+.hero-logo-box{display:flex;justify-content:center;margin-bottom:14px}
+.hero-logo{
+  max-width:210px;height:auto;
+  filter:drop-shadow(0 8px 32px rgba(245,166,35,.4)) drop-shadow(0 2px 8px rgba(0,0,0,.6));
+  animation:logoFloat 4s ease-in-out infinite;
+}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-title{
+  font-family:var(--font-heading);font-size:clamp(2rem,7vw,3rem);font-weight:700;
+  letter-spacing:-.8px;margin-bottom:16px;text-transform:uppercase;line-height:1;
+  background:linear-gradient(135deg,#fff 0%,#ffd98a 45%,var(--gold) 70%,#ff6b6b 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(245,166,35,.25));
+}
+.hero-features-row{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;
+  font-size:.78rem;font-weight:600;color:var(--text-muted);
+}
+.hero-feature-item{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  padding:6px 12px;border-radius:999px;
+}
+.social-proof{
+  display:inline-flex;align-items:center;gap:8px;font-size:.76rem;color:var(--text-muted);
+  background:var(--surface);padding:8px 16px;border-radius:999px;border:1px solid var(--border);
+  font-weight:600;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.9)}}
 
-      /* Animated Background Elements */
-      .bg-blur {
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(circle at 50% 10%, rgba(230, 57, 70, 0.12), transparent 60%),
-                    radial-gradient(circle at 80% 80%, rgba(245, 166, 35, 0.08), transparent 50%);
-        pointer-events: none;
-        z-index: 0;
-      }
-      .weapon-bg {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        overflow: hidden;
-      }
+.private-servers-container{margin:0 auto 40px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:820px}
+.private-servers-container .store-title-text{
+  font-family:var(--font-heading);font-size:1.4rem;text-transform:uppercase;
+  text-align:center;color:var(--gold-2);margin-bottom:6px;letter-spacing:1px;
+}
+.servers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.server-card{
+  background:linear-gradient(180deg,#f5f6f8,#e8eaee);border-radius:12px;padding:14px;
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;text-align:left;
+  box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.server-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.server-icon{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(180deg,#d6dae1,#c0c5ce);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#333;font-weight:800;
+}
+.server-info{flex:1}
+.server-title{font-size:13px;font-weight:800;color:#222;margin-bottom:2px}
+.server-count{font-size:11px;color:#666;font-weight:600}
+.server-bar{height:6px;background:#c8cdd6;border-radius:999px;margin-bottom:14px;overflow:hidden}
+.server-bar-fill{height:100%;background:linear-gradient(90deg,#00b06f,#00d68a);border-radius:999px}
+.server-btn{
+  width:100%;padding:9px;background:#00b06f;border:none;border-radius:8px;
+  font-size:13px;font-weight:800;color:#fff;cursor:pointer;transition:.15s;
+  box-shadow:0 2px 8px rgba(0,176,111,.3);
+}
+.server-btn:hover{background:#009a60;transform:translateY(-1px)}
+.server-id{margin-top:10px;font-size:11px;color:#888;font-weight:600}
 
-      .container {
-        width: 100%;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 16px;
-        position: relative;
-        z-index: 1;
-      }
+.shop-panel{
+  background:linear-gradient(180deg,rgba(26,30,44,.9),rgba(20,23,33,.95));
+  border:1px solid var(--border-2);border-radius:20px;padding:22px;position:relative;z-index:1;
+  box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.shop-header{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border);
+}
+.store-title-text{
+  font-family:var(--font-heading);font-size:1.5rem;font-weight:700;
+  text-transform:uppercase;color:var(--text);letter-spacing:.5px;
+}
+.store-banner-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.store-banner-tabs::-webkit-scrollbar{display:none}
+.store-tab{
+  background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-muted);
+  padding:9px 18px;border-radius:999px;font-size:.82rem;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:.2s;
+}
+.store-tab:hover:not(.active){border-color:var(--border-gold);color:var(--text)}
+.store-tab.active{
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#000;
+  border-color:var(--gold-2);box-shadow:0 0 20px rgba(245,166,35,.35);
+}
 
-      /* Language Switcher */
-      .lang-switcher {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        z-index: 50;
-      }
-      .lang-select {
-        background: var(--surface);
-        color: var(--text);
-        border: 1px solid var(--border);
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        outline: none;
-        cursor: pointer;
-      }
+.shop-items-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;
+  animation:fadeUp .5s ease;
+}
+@media(min-width:600px){.shop-items-list{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-      /* Hero Section */
-      .page-hero {
-        text-align: center;
-        padding: 40px 0 25px;
-      }
-      .hero-event-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(245, 166, 35, 0.12);
-        border: 1px solid var(--border-gold);
-        padding: 6px 16px;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--gold);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 16px;
-      }
-      .badge-season {
-        background: var(--gold);
-        color: #000;
-        padding: 2px 7px;
-        border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: 800;
-      }
-      .hero-title {
-        font-family: 'Fredoka', cursive, sans-serif;
-        font-size: clamp(2rem, 6vw, 2.8rem);
-        font-weight: 700;
-        letter-spacing: -0.5px;
-        margin-bottom: 12px;
-        text-transform: uppercase;
-      }
-      .hero-title span {
-        color: var(--gold);
-      }
-      .hero-features-row {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-bottom: 14px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--text-muted);
-      }
-      .social-proof {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.76rem;
-        color: var(--text-muted);
-        background: var(--surface);
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-      }
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--green);
-        box-shadow: 0 0 8px var(--green);
-        animation: pulse 1.5s infinite;
-      }
-      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.shop-item{
+  background:linear-gradient(180deg,var(--surface-card),#141825);
+  border:1px solid var(--border);border-radius:var(--radius);padding:14px 10px 12px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),border-color .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.shop-item::before{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:radial-gradient(circle at 50% 0%,rgba(245,166,35,.1),transparent 70%);
+  opacity:0;transition:opacity .25s;pointer-events:none;
+}
+.shop-item:hover{
+  transform:translateY(-6px);border-color:var(--border-gold);
+  box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(245,166,35,.25),0 0 24px rgba(245,166,35,.15);
+}
+.shop-item:hover::before{opacity:1}
+.shop-item-img-box{
+  width:84px;height:84px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;position:relative;z-index:1;
+}
+.shop-item-img-box img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  transition:transform .3s ease;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));
+}
+.shop-item:hover .shop-item-img-box img{transform:scale(1.12)}
+.shop-item-info{width:100%;position:relative;z-index:1}
+.shop-item-name{
+  font-size:.85rem;font-weight:800;margin-bottom:10px;line-height:1.2;
+  min-height:28px;display:flex;align-items:center;justify-content:center;
+}
+.roblox-claim-btn{
+  width:100%;padding:8px;background:linear-gradient(180deg,#e84552,var(--red));
+  border:none;border-radius:9px;color:#fff;font-weight:800;font-size:.78rem;
+  cursor:pointer;transition:.15s;position:relative;z-index:1;letter-spacing:.3px;
+  box-shadow:0 2px 8px rgba(230,57,70,.3);
+}
+.roblox-claim-btn:hover{background:linear-gradient(180deg,#f05060,#c81c14);transform:translateY(-1px);box-shadow:0 4px 14px rgba(230,57,70,.4)}
+.roblox-claim-btn:active{transform:translateY(0)}
 
-      /* Private Server Mockup */
-      .private-servers-box {
-        margin: 20px 0 30px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px;
-      }
-      .section-heading {
-        font-family: 'Fredoka', sans-serif;
-        font-size: 1.15rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--gold);
-      }
-      .servers-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
-      }
-      .server-card {
-        background: #f2f4f5;
-        border-radius: 8px;
-        padding: 12px;
-        color: #222;
-        text-align: left;
-        box-shadow: 0 3px 6px rgba(0,0,0,0.25);
-      }
-      .server-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-      }
-      .server-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: #d0d4dc;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 0.9rem;
-        color: #444;
-      }
-      .server-meta {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #555;
-      }
-      .server-btn {
-        width: 100%;
-        padding: 8px;
-        background: #00b06f;
-        border: none;
-        border-radius: 6px;
-        font-weight: 700;
-        color: #fff;
-        cursor: pointer;
-        transition: 0.2s;
-      }
-      .server-btn:hover { background: #00935d; }
+.category-divider{
+  grid-column:1/-1;margin:1.6rem 0 .4rem;display:flex;align-items:center;gap:.85rem;
+}
+.category-divider span{
+  font-family:var(--font-heading);font-size:1.15rem;color:var(--gold-2);
+  text-transform:uppercase;font-weight:700;letter-spacing:1.5px;
+}
+.category-divider div{flex:1;height:1px;background:linear-gradient(90deg,rgba(245,166,35,.4),transparent)}
 
-      /* Store Panel & Tabs */
-      .store-tabs {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        padding-bottom: 8px;
-        margin-bottom: 16px;
-      }
-      .store-tab {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--text-muted);
-        padding: 8px 18px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: 0.2s;
-      }
-      .store-tab.active {
-        background: var(--gold);
-        color: #000;
-        border-color: var(--gold);
-      }
+.site-footer{
+  margin-top:50px;padding:24px 0;text-align:center;font-size:.7rem;color:var(--text-muted);
+  border-top:1px solid var(--border);position:relative;z-index:1;
+}
+.footer-keywords{line-height:1.7;letter-spacing:.3px}
 
-      /* Items Grid */
-      .shop-items-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-        gap: 12px;
-      }
-      @media (min-width: 600px) {
-        .shop-items-list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
-      }
-      .shop-item {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 12px 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        cursor: pointer;
-        transition: transform 0.18s ease, border-color 0.18s ease;
-      }
-      .shop-item:hover {
-        transform: translateY(-3px);
-        border-color: var(--border-gold);
-      }
-      .shop-item-img-box {
-        width: 75px;
-        height: 75px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 8px;
-      }
-      .shop-item-img-box img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-      }
-      .shop-item-name {
-        font-size: 0.85rem;
-        font-weight: 700;
-        margin-bottom: 10px;
-        line-height: 1.2;
-        min-height: 28px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .roblox-claim-btn {
-        width: 100%;
-        padding: 7px;
-        background: var(--red);
-        border: none;
-        border-radius: 8px;
-        color: #fff;
-        font-weight: 700;
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: background 0.2s;
-      }
-      .roblox-claim-btn:hover { background: #c81c14; }
+/* ===== Item modal ===== */
+.item-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.item-modal.active{display:flex}
+.item-modal-backdrop{
+  position:absolute;inset:0;background:rgba(5,6,10,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.item-modal-box{
+  position:relative;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border-gold);border-radius:22px;
+  padding:26px 22px 22px;text-align:center;
+  box-shadow:0 24px 80px rgba(0,0,0,.8),0 0 0 1px rgba(245,166,35,.1),0 0 60px rgba(245,166,35,.15);
+  animation:modalIn .3s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes modalIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.item-modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-muted);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;
+  transition:.15s;z-index:2;
+}
+.item-modal-close:hover{background:rgba(255,255,255,.12);color:#fff}
 
-      /* ================= MODAL & GENERATOR ================= */
-      .gen-modal {
-        position: fixed;
-        inset: 0;
-        z-index: 1000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-      }
-      .gen-modal.active { display: flex; }
-      .gen-backdrop {
-        position: absolute;
-        inset: 0;
-        background: rgba(10, 11, 15, 0.88);
-        backdrop-filter: blur(8px);
-      }
-      .gen-box {
-        position: relative;
-        width: 100%;
-        max-width: 440px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 24px 20px;
-        text-align: center;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-        animation: modalScale 0.25s ease-out;
-      }
-      @keyframes modalScale {
-        from { transform: scale(0.95); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-      }
+.im-header{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(0,0,0,.3);border:1px solid var(--border);
+  border-radius:14px;padding:12px 14px;margin-bottom:20px;
+}
+.im-thumb{
+  width:56px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(245,166,35,.15),transparent 70%);
+  border-radius:10px;
+}
+.im-thumb img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));
+}
+.im-thumb-info{flex:1;min-width:0;text-align:left}
+.im-cat{
+  font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--gold-2);margin-bottom:3px;
+}
+.im-name{
+  font-family:var(--font-heading);font-size:1.1rem;font-weight:700;line-height:1.15;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 
-      .gen-close-btn {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        font-size: 1.2rem;
-        cursor: pointer;
-      }
+.im-title{
+  font-family:var(--font-heading);font-size:1.32rem;font-weight:700;
+  margin-bottom:8px;letter-spacing:-.3px;
+}
+.im-desc{
+  font-size:.81rem;color:var(--text-muted);line-height:1.55;
+  margin-bottom:18px;
+}
 
-      .gen-screen { display: none; }
-      .gen-screen.active { display: block; }
+.im-input-wrap{position:relative;margin-bottom:12px}
+.im-input-wrap input{
+  width:100%;height:50px;background:rgba(0,0,0,.35);
+  border:1.5px solid var(--border-2);border-radius:12px;
+  color:#fff;font-size:.95rem;font-weight:600;padding:0 14px 0 44px;
+  outline:none;font-family:'Rubik',sans-serif;
+  transition:border-color .2s,box-shadow .2s;
+}
+.im-input-wrap input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(245,166,35,.15);
+}
+.im-input-wrap input::placeholder{color:var(--text-muted);font-weight:500}
+.im-input-icon{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  font-size:1.05rem;opacity:.55;pointer-events:none;
+}
 
-      /* Screen 1 */
-      .gen-item-preview {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        background: var(--surface-card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 10px;
-        margin-bottom: 16px;
-      }
-      .gen-item-thumb {
-        width: 45px;
-        height: 45px;
-        object-fit: contain;
-      }
-      .gen-item-details { text-align: left; }
-      .gen-item-badge {
-        font-size: 0.65rem;
-        font-weight: 800;
-        color: var(--gold);
-        letter-spacing: 0.5px;
-      }
-      .gen-desc {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-bottom: 16px;
-      }
-      .gen-input-wrap {
-        position: relative;
-        margin-bottom: 14px;
-      }
-      .gen-input {
-        width: 100%;
-        height: 50px;
-        background: var(--bg);
-        border: 1.5px solid var(--border);
-        border-radius: var(--radius);
-        color: #fff;
-        font-size: 0.95rem;
-        font-weight: 600;
-        padding: 0 14px 0 42px;
-        outline: none;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      .gen-input:focus {
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px var(--gold-glow);
-      }
-      .gen-input-icon {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 1.1rem;
-        color: var(--text-muted);
-      }
-      .gen-user-status {
-        font-size: 0.76rem;
-        font-weight: 600;
-        margin-bottom: 12px;
-        min-height: 18px;
-        color: var(--text-muted);
-      }
-      .gen-btn-primary {
-        width: 100%;
-        height: 52px;
-        background: var(--red);
-        border: none;
-        border-radius: var(--radius);
-        color: #fff;
-        font-size: 1rem;
-        font-weight: 800;
-        cursor: pointer;
-        transition: 0.2s;
-        box-shadow: 0 6px 20px rgba(230, 57, 70, 0.3);
-      }
-      .gen-btn-primary:hover { background: #c81c14; }
-      .gen-security-row {
-        margin-top: 14px;
-        font-size: 0.72rem;
-        color: var(--text-muted);
-      }
+.im-status{
+  font-size:.75rem;font-weight:600;color:var(--text-muted);
+  min-height:16px;margin-bottom:14px;text-align:center;
+  transition:color .2s;
+}
+.im-status.ok{color:var(--green)}
+.im-status.error{color:#ff6b7a}
+.im-status.checking{color:var(--gold-2)}
 
-      /* Screen 2: Laser Scanner */
-      .avatar-scanner-container {
-        position: relative;
-        width: 90px;
-        height: 90px;
-        margin: 0 auto 12px;
-        border-radius: 50%;
-        border: 2px solid var(--gold);
-        overflow: hidden;
-        background: var(--surface-card);
-        box-shadow: 0 0 16px var(--gold-glow);
-      }
-      .scanner-avatar-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .scanner-laser {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: #ff4757;
-        box-shadow: 0 0 12px 2px #ff4757;
-        animation: scanLaser 1.4s ease-in-out infinite alternate;
-      }
-      @keyframes scanLaser {
-        from { top: 0%; }
-        to { top: 96%; }
-      }
-      .scanner-username-label {
-        font-size: 1.1rem;
-        font-weight: 800;
-        margin-bottom: 4px;
-      }
-      .gen-progress-label {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        margin-bottom: 16px;
-      }
-      .gen-steps {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        text-align: left;
-        margin-bottom: 16px;
-      }
-      .gen-step {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--surface-card);
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        font-size: 0.8rem;
-        color: var(--text-muted);
-      }
-      .gen-step.active {
-        border-color: var(--gold);
-        color: #fff;
-      }
-      .gen-step.done {
-        border-color: var(--green);
-        color: var(--green);
-      }
-      .gen-step-icon {
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: var(--bg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.7rem;
-        font-weight: 800;
-      }
-      .gen-progress-bar-wrap {
-        height: 6px;
-        background: var(--bg);
-        border-radius: 999px;
-        overflow: hidden;
-      }
-      .gen-progress-bar {
-        height: 100%;
-        width: 0%;
-        background: var(--gold);
-        transition: width 0.25s linear;
-      }
+.im-avatar-preview{
+  display:none;align-items:center;gap:12px;
+  background:rgba(0,176,111,.08);
+  border:1px solid rgba(0,176,111,.3);
+  border-radius:12px;padding:10px 12px;margin-bottom:16px;
+  text-align:left;
+}
+.im-avatar-preview.visible{display:flex;animation:avatarIn .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes avatarIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.im-avatar{
+  width:48px;height:48px;border-radius:50%;overflow:hidden;
+  background:rgba(0,0,0,.4);border:2px solid var(--green);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.im-avatar img{width:100%;height:100%;object-fit:cover}
+.im-avatar-info{flex:1;min-width:0}
+.im-avatar-name{
+  font-weight:800;font-size:.9rem;color:#fff;margin-bottom:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.im-avatar-tag{
+  font-size:.7rem;font-weight:700;color:var(--green);letter-spacing:.3px;
+}
 
-      /* Screen 3: Final Connected Screen */
-      .gen-transfer-panel {
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        background: var(--surface-card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px;
-        margin-bottom: 16px;
-      }
-      .transfer-node {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-      }
-      .transfer-avatar-wrap, .transfer-item-wrap {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        border: 2px solid var(--green);
-        overflow: hidden;
-        background: var(--bg);
-        box-shadow: 0 0 10px var(--green-glow);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .transfer-avatar-img, .transfer-item-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .transfer-badge {
-        font-size: 0.65rem;
-        font-weight: 800;
-        padding: 2px 8px;
-        border-radius: 999px;
-      }
-      .online-badge { background: rgba(0, 176, 111, 0.15); color: var(--green); }
-      .pending-badge { background: rgba(245, 166, 35, 0.15); color: var(--gold); }
-      .transfer-path {
-        flex: 1;
-        height: 2px;
-        background: var(--border);
-        position: relative;
-        margin: 0 10px;
-      }
-      .transfer-pulse {
-        position: absolute;
-        top: -2px;
-        left: 0;
-        width: 30%;
-        height: 6px;
-        background: var(--green);
-        border-radius: 999px;
-        box-shadow: 0 0 8px var(--green);
-        animation: pulseLine 1.2s infinite linear;
-      }
-      @keyframes pulseLine {
-        from { left: 0%; }
-        to { left: 70%; }
-      }
-      .gen-success-sub {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        line-height: 1.5;
-        margin-bottom: 18px;
-      }
-      .gen-success-sub strong { color: #fff; }
-      .gen-expire-note {
-        font-size: 0.75rem;
-        color: var(--gold);
-        font-weight: 600;
-        margin-top: 12px;
-      }
+.im-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  color:#000;font-weight:900;border-radius:12px;border:none;cursor:pointer;
+  font-size:.92rem;letter-spacing:.3px;transition:.15s;
+  box-shadow:0 6px 20px rgba(245,166,35,.3);
+  font-family:'Rubik',sans-serif;
+}
+.im-btn:hover:not(:disabled){
+  background:linear-gradient(180deg,#ffd37a,var(--gold-2));
+  transform:translateY(-1px);box-shadow:0 8px 26px rgba(245,166,35,.4);
+}
+.im-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
 
-      /* iOS Popup */
-      .ios-popup {
-        position: fixed;
-        inset: 0;
-        z-index: 2000;
-        background: rgba(0, 0, 0, 0.85);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-      }
-      .ios-popup-content {
-        background: var(--surface);
-        border-radius: 16px;
-        padding: 20px;
-        max-width: 340px;
-        text-align: center;
-      }
-      .ios-popup-content h3 { font-size: 1.1rem; margin-bottom: 8px; }
-      .ios-popup-content p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
-    </style>
-  </head>
-  <body>
-    <div class="bg-blur"></div>
-    <div class="weapon-bg" id="weapon-bg"></div>
+.im-security{
+  font-size:.67rem;color:var(--text-muted);text-align:center;
+  margin-top:14px;font-weight:600;letter-spacing:.2px;
+}
 
-    <!-- Language Switcher -->
-    <div class="lang-switcher">
-      <select id="language-select" class="lang-select">
-        <option value="en">🌐 English</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-        <option value="ar">العربية</option>
-      </select>
-    </div>
+@media(max-width:600px){
+  .servers-grid{grid-template-columns:1fr}
+  .shop-panel{padding:18px 14px;border-radius:16px}
+  .item-modal-box{padding:22px 18px 18px;max-width:calc(100vw - 32px)}
+  .im-header{padding:10px 12px;gap:10px}
+  .im-thumb{width:48px;height:48px}
+  .im-title{font-size:1.15rem}
+  .hero-logo{max-width:170px}
+}
+</style>
+</head>
+<body>
+<div class="weapon-bg" id="weapon-bg"></div>
 
-    <main class="container">
-      <!-- Hero Section -->
-      <section class="page-hero">
+<div class="lang-switcher">
+  <button class="lang-button" type="button"><span>🌐</span><span>EN</span></button>
+</div>
+
+<div class="main-container">
+  <section class="items-section">
+    <div class="container">
+
+      <div class="page-hero">
         <div class="hero-event-pill">
-          <span>🔥</span>
-          <span>EXCLUSIVE DROP EVENT</span>
-          <span class="badge-season">UPDATE 2026</span>
+          <span>🔥</span><span>EXCLUSIVE DROP EVENT</span><span class="badge-season">UPDATE 2026</span>
         </div>
-        <h1 class="hero-title">Steal an Egg <span>All Drops</span></h1>
+        <div class="hero-logo-box">
+          <img class="hero-logo" src="https://holoiiday.pages.dev/images/steal_an_egg_logo.png" alt="Steal an Egg Logo" />
+        </div>
+        <h1 class="hero-title">All Eggs &amp; Pets</h1>
         <div class="hero-features-row">
-          <span>⚡ Instant Delivery</span>
-          <span>🛡️ No Password Needed</span>
-          <span>🎮 100% Free</span>
+          <div class="hero-feature-item"><span>⚡</span><span>Instant Access</span></div>
+          <div class="hero-feature-item"><span>🛡️</span><span>No Login Needed</span></div>
+          <div class="hero-feature-item"><span>🎮</span><span>100% Free</span></div>
         </div>
         <div class="social-proof">
           <span class="dot"></span>
-          <strong id="live-claim-count">2,841</strong>
-          <span>Players claiming right now</span>
+          <strong id="live-count">2,841</strong>
+          <span>players browsing right now</span>
         </div>
-      </section>
-
-      <!-- Private Servers (Hook) -->
-      <section class="private-servers-box">
-        <div class="section-heading">⚡ VIP Private Servers</div>
-        <div class="servers-grid">
-          <div class="server-card">
-            <div class="server-header">
-              <div class="server-icon">+1</div>
-              <div class="server-meta">
-                <div>VIP Farm #1</div>
-                <div style="font-size:0.75rem; color:#777">0 / 1 Players Max</div>
-              </div>
-            </div>
-            <button class="server-btn" onclick="openLocker('Private Server #1', 'https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png')">Join Server</button>
-          </div>
-          <div class="server-card">
-            <div class="server-header">
-              <div class="server-icon">+1</div>
-              <div class="server-meta">
-                <div>VIP Farm #2</div>
-                <div style="font-size:0.75rem; color:#777">0 / 1 Players Max</div>
-              </div>
-            </div>
-            <button class="server-btn" onclick="openLocker('Private Server #2', 'https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png')">Join Server</button>
-          </div>
+      </div>
+	<div class="private-servers-container">
+  <div class="store-title-text">Private Servers</div>
+  <div class="servers-grid">
+    <div class="server-card">
+      <div class="server-top">
+        <div class="server-icon">+1</div>
+        <div class="server-info">
+          <div class="server-title">VIP Farm #1</div>
+          <div class="server-count">0 of 1 people max</div>
         </div>
-      </section>
+      </div>
+      <div class="server-bar"><div class="server-bar-fill" style="width:0%"></div></div>
+      <a class="server-btn"
+         href="https://apptrck.net/cl/i/6dxkge"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="display:block;text-align:center;text-decoration:none;">
+        Join Server
+      </a>
+      <div class="server-id">ID: REPLACE_WITH_REAL_LINK_CODE_1</div>
+    </div>
 
-      <!-- Store Section -->
-      <section>
-        <div class="store-tabs">
-          <button class="store-tab active" data-cat="all" onclick="filterCategory('all', this)">All Items</button>
-          <button class="store-tab" data-cat="pets" onclick="filterCategory('pets', this)">🐾 Pets</button>
-          <button class="store-tab" data-cat="eggs" onclick="filterCategory('eggs', this)">🥚 Eggs</button>
-          <button class="store-tab" data-cat="trails" onclick="filterCategory('trails', this)">✨ Trails</button>
+    <!-- ============================================================
+         SERVER 2 — same as above, different code.
+         ============================================================ -->
+    <div class="server-card">
+      <div class="server-top">
+        <div class="server-icon">+1</div>
+        <div class="server-info">
+          <div class="server-title">VIP Farm #2</div>
+          <div class="server-count">0 of 1 people max</div>
+        </div>
+      </div>
+      <div class="server-bar"><div class="server-bar-fill" style="width:0%"></div></div>
+      <a class="server-btn"
+         href="https://apptrck.net/cl/i/6dxkge"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="display:block;text-align:center;text-decoration:none;">
+        Join Server
+      </a>
+      <div class="server-id">ID: REPLACE_WITH_REAL_LINK_CODE_2</div>
+    </div>
+
+  </div>
+</div>
+
+      <div class="shop-panel">
+        <div class="shop-header">
+          <div class="store-title-text">Inventory</div>
+          <div class="store-banner-tabs">
+            <button class="store-tab active" type="button" data-category="all" onclick="filterCategory('all', this)">All</button>
+            <button class="store-tab" type="button" data-category="pets" onclick="filterCategory('pets', this)">Pets</button>
+            <button class="store-tab" type="button" data-category="eggs" onclick="filterCategory('eggs', this)">Eggs</button>
+            <button class="store-tab" type="button" data-category="trails" onclick="filterCategory('trails', this)">Trails</button>
+          </div>
         </div>
 
         <div class="shop-items-list" id="itemsList">
-          <!-- Pets -->
-          <div class="shop-item" data-category="pets" onclick="openLocker('Pumpkin King', 'https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png" alt="67" /></div>
-            <div class="shop-item-name">67 Pet</div>
-            <button class="roblox-claim-btn">Claim!</button>
+
+          <!-- ===== PETS ===== -->
+          <div class="shop-item" data-category="pets" data-name="Prismare" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Prismare.webp" alt="Prismare" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Prismare</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('Voidseer Pumpkin', 'https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png" alt="Experiment #001" /></div>
-            <div class="shop-item-name">Experiment #001</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Sapphire Leviathan" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Sapphire%20Leviathan.webp" alt="Sapphire Leviathan" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Sapphire Leviathan</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('Arch Angel', 'https://static.wikia.nocookie.net/stealanegg/images/6/60/ArchAngel.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/6/60/ArchAngel.png" alt="Arch Angel" /></div>
-            <div class="shop-item-name">Arch Angel</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Xenorath" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Xenorath.webp" alt="Xenorath" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Xenorath</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('World Burner', 'https://static.wikia.nocookie.net/stealanegg/images/f/fe/World_Burner.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/f/fe/World_Burner.png" alt="World Burner" /></div>
-            <div class="shop-item-name">World Burner</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Pumpkin King" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Pumpkin%20%20King.webp" alt="Pumpkin King" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Pumpkin King</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('Eternal Pegasus', 'https://static.wikia.nocookie.net/stealanegg/images/3/36/Eternal_Pegasus.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/36/Eternal_Pegasus.png" alt="Pegasus" /></div>
-            <div class="shop-item-name">Eternal Pegasus</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Voidseer Pumpkin" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Voidseer%20Pumpkin.webp" alt="Voidseer Pumpkin" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Voidseer Pumpkin</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('Shattered Colossus', 'https://static.wikia.nocookie.net/stealanegg/images/a/a4/Shattered_Colossus.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/a/a4/Shattered_Colossus.png" alt="Colossus" /></div>
-            <div class="shop-item-name">Shattered Colossus</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Cursed Monarch" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Cursed%20Monarch.webp" alt="Cursed Monarch" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Cursed Monarch</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('World Eater', 'https://static.wikia.nocookie.net/stealanegg/images/4/40/World_Eater.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/4/40/World_Eater.png" alt="World Eater" /></div>
-            <div class="shop-item-name">World Eater</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Bone Emperor" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/bone-emperor.webp" alt="Bone Emperor" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Bone Emperor</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" onclick="openLocker('Dreadscale', 'https://static.wikia.nocookie.net/stealanegg/images/3/3b/Dreadscale.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/3b/Dreadscale.png" alt="Dreadscale" /></div>
-            <div class="shop-item-name">Dreadscale</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="pets" data-name="Zombified Emperor" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Zombified.webp" alt="Zombified Emperor" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Zombified Emperor</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="10,000 UFO Debris" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/UFO.webp" alt="10,000 UFO Debris" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">10,000 UFO Debris</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Pumpkin Golem" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Pumpkin-Golem.webp" alt="Pumpkin Golem" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Pumpkin Golem</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Spirit World Guardian" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Spirit%20World%20Guardian.webp" alt="Spirit World Guardian" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Spirit World Guardian</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Soul Phantom" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Soul-Phantom.webp" alt="Soul Phantom" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Soul Phantom</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Phantom Dragon" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/phantom-dragon.webp" alt="Phantom Dragon" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Phantom Dragon</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Celestial StarLion" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Celestial-Star-Lion-Guardian.png" alt="Celestial StarLion" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Celestial StarLion</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Royal SkyWhale" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Royal-Sky-Whale-with-Floating-Island.png" alt="Royal SkyWhale" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Royal SkyWhale</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Nuclear Mantis" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/mantis.png" alt="Nuclear Mantis" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Nuclear Mantis</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Octophant" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/octophant.png" alt="Octophant" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Octophant</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="67" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png" alt="67" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">67</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Experiment #001" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png" alt="Experiment #001" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Experiment #001</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Arch Angel" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/6/60/ArchAngel.png" alt="Arch Angel" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Arch Angel</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="World Burner" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/f/fe/World_Burner.png" alt="World Burner" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">World Burner</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Skeleton Horse" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/d/de/Skeleton_Horse.png" alt="Skeleton Horse" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Skeleton Horse</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Pegasus" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/36/Eternal_Pegasus.png" alt="Pegasus" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Pegasus</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Shattered Colossus" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/a/a4/Shattered_Colossus.png" alt="Shattered Colossus" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Shattered Colossus</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Shattered Drake" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/c/ce/Shattered_Drake.png" alt="Shattered Drake" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Shattered Drake</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="World Eater" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/4/40/World_Eater.png" alt="World Eater" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">World Eater</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Mecha Dreadscale" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/mecha_dreadscale.png" alt="Mecha Dreadscale" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Mecha Dreadscale</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Dreadscale" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/3b/Dreadscale.png" alt="Dreadscale" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Dreadscale</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Mecha Krakenoid" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/1/1b/Mecha_Krakenoid.png" alt="Mecha Krakenoid" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Mecha Krakenoid</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Eternal Lunar Dragon" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/eternal_lunar_dragon.png" alt="Eternal Lunar Dragon" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Eternal Lunar Dragon</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Secret T-Rex" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/secret_t_rex.png" alt="Secret T-Rex" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Secret T-Rex</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Eternal Mosasaurus" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/eternal_mosasaurus.png" alt="Eternal Mosasaurus" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Eternal Mosasaurus</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Divine Unicorn" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/divine_unicorn.png" alt="Divine Unicorn" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Divine Unicorn</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Cosmic Dragon" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/cosmic_dragon.png" alt="Cosmic Dragon" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Cosmic Dragon</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Kitsune" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/kitsune.png" alt="Kitsune" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Kitsune</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Nightflame" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/nightflame.png" alt="Nightflame" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Nightflame</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Ember Dragon" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/b/bb/Ember_Dragon.png" alt="Ember Dragon" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Ember Dragon</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="pets" data-name="Void Dragon" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/f/fb/Void_Dragon.png" alt="Void Dragon" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Void Dragon</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
 
-          <!-- Eggs -->
-          <div class="shop-item" data-category="eggs" onclick="openLocker('ArchAngel Egg', 'https://static.wikia.nocookie.net/stealanegg/images/a/a9/ArchAngel_Egg.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/a/a9/ArchAngel_Egg.png" alt="ArchAngel Egg" /></div>
-            <div class="shop-item-name">ArchAngel Egg</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <!-- ===== EGGS ===== -->
+          <div class="category-divider"><span>🥚 Eggs</span><div></div></div>
+
+          <div class="shop-item" data-category="eggs" data-name="Halloween Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Halloween%20Egg.webp" alt="Halloween Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Halloween Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="eggs" onclick="openLocker('World Burner Egg', 'https://static.wikia.nocookie.net/stealanegg/images/1/1b/World_Burner_Egg.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/1/1b/World_Burner_Egg.png" alt="World Burner Egg" /></div>
-            <div class="shop-item-name">World Burner Egg</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="eggs" data-name="ArchAngel Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/a/a9/ArchAngel_Egg.png" alt="ArchAngel Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">ArchAngel Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="eggs" onclick="openLocker('Aetheron Egg', 'https://static.wikia.nocookie.net/stealanegg/images/9/96/Aetheron_Egg.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/9/96/Aetheron_Egg.png" alt="Aetheron Egg" /></div>
-            <div class="shop-item-name">Aetheron Egg</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="eggs" data-name="World Burner Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/1/1b/World_Burner_Egg.png" alt="World Burner Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">World Burner Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="eggs" onclick="openLocker('Kitsune Egg', 'https://static.wikia.nocookie.net/stealanegg/images/3/3d/Kitsune_Egg.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/3d/Kitsune_Egg.png" alt="Kitsune Egg" /></div>
-            <div class="shop-item-name">Kitsune Egg</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="eggs" data-name="Aetheron Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/9/96/Aetheron_Egg.png" alt="Aetheron Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Aetheron Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="eggs" data-name="Equinox Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/b/be/Equinox_Egg.png" alt="Equinox Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Equinox Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="eggs" data-name="Kitsune Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/3/3d/Kitsune_Egg.png" alt="Kitsune Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Kitsune Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="eggs" data-name="Nightflame Egg" data-cat-label="Egg">
+            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/b/b9/Nightflame_Egg.png" alt="Nightflame Egg" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Nightflame Egg</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
 
-          <!-- Trails -->
-          <div class="shop-item" data-category="trails" onclick="openLocker('Moonbloom Trail', 'https://static.wikia.nocookie.net/stealanegg/images/6/6d/Moonbloom_Trail.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/6/6d/Moonbloom_Trail.png" alt="Moonbloom Trail" /></div>
-            <div class="shop-item-name">Moonbloom Trail</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <!-- ===== TRAILS ===== -->
+          <div class="category-divider"><span>✨ Trails</span><div></div></div>
+
+          <div class="shop-item" data-category="trails" data-name="Alien Treadmill" data-cat-label="Trail">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/alien.png" alt="Alien Treadmill" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Alien Treadmill</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="trails" onclick="openLocker('Astral Treadmill', 'https://static.wikia.nocookie.net/stealanegg/images/e/ea/Astral_Treadmill.png')">
-            <div class="shop-item-img-box"><img src="https://static.wikia.nocookie.net/stealanegg/images/e/ea/Astral_Treadmill.png" alt="Astral Treadmill" /></div>
-            <div class="shop-item-name">Astral Trail</div>
-            <button class="roblox-claim-btn">Claim!</button>
+          <div class="shop-item" data-category="trails" data-name="Alien Trail" data-cat-label="Trail">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/AlienTrail.png" alt="Alien Trail" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Alien Trail</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
+          <div class="shop-item" data-category="trails" data-name="+500T Speed" data-cat-label="Trail">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/SPEED.png" alt="+500T Speed" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">+500T Speed</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+          <div class="shop-item" data-category="trails" data-name="+500Qa MONEY" data-cat-label="Trail">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/MONEY.png" alt="+500Qa MONEY" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">+500Qa MONEY</div></div>
+            <button class="roblox-claim-btn" type="button">Claim!</button>
+          </div>
+
         </div>
-      </section>
-    </main>
+      </div>
 
-    <!-- ================= GENERATOR MODAL ================= -->
-    <div id="gen-modal" class="gen-modal">
-      <div class="gen-backdrop" onclick="closeModal()"></div>
-      <div class="gen-box">
-        <button class="gen-close-btn" onclick="closeModal()">✕</button>
+    </div>
+  </section>
+</div>
 
-        <!-- SCREEN 1: Input -->
-        <div id="gen-screen-1" class="gen-screen active">
-          <div class="gen-item-preview">
-            <img id="gen-item-img" src="" alt="Item" class="gen-item-thumb" />
-            <div class="gen-item-details">
-              <div class="gen-item-badge">EXCLUSIVE DROP</div>
-              <div id="gen-item-name" style="font-weight:700; font-size:1rem;">Item Name</div>
-            </div>
-          </div>
-          <p class="gen-desc">Enter your public Roblox username to deliver your item.</p>
-          <div class="gen-input-wrap">
-            <span class="gen-input-icon">👤</span>
-            <input type="text" id="gen-username-input" class="gen-input" placeholder="Your Roblox Username" autocomplete="off" />
-          </div>
-          <div id="gen-user-status" class="gen-user-status">We only need your public username — never a password.</div>
-          <button class="gen-btn-primary" id="startGenBtn" onclick="startGeneration()">CLAIM NOW</button>
-          <div class="gen-security-row">🔒 Secure connection · No password required</div>
-        </div>
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-keywords">steal an egg Roblox • steal an egg pets • steal an egg eggs • steal an egg trails</p>
+  </div>
+</footer>
 
-        <!-- SCREEN 2: Laser Scanner -->
-        <div id="gen-screen-2" class="gen-screen">
-          <div class="avatar-scanner-container">
-            <img id="scanner-avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231a1a26'/><circle cx='50' cy='35' r='18' fill='%23e63946'/><path d='M15 85c0-15 15-22 35-22s35 7 35 22z' fill='%23e63946'/></svg>" alt="Avatar" class="scanner-avatar-img" />
-            <div class="scanner-laser"></div>
-          </div>
-          <div id="scanner-username" class="scanner-username-label">Player</div>
-          <p class="gen-progress-label" id="gen-progress-label">Connecting to Roblox servers...</p>
+<!-- ===== Item + username modal ===== -->
+<div id="item-modal" class="item-modal" role="dialog" aria-modal="true">
+  <div class="item-modal-backdrop" onclick="closeItemModal()"></div>
+  <div class="item-modal-box">
+    <button class="item-modal-close" type="button" onclick="closeItemModal()" aria-label="Close">✕</button>
 
-          <div class="gen-steps">
-            <div class="gen-step" id="gstep-1">
-              <div class="gen-step-icon">1</div>
-              <span>Locating player account</span>
-            </div>
-            <div class="gen-step" id="gstep-2">
-              <div class="gen-step-icon">2</div>
-              <span>Generating item bundle</span>
-            </div>
-            <div class="gen-step" id="gstep-3">
-              <div class="gen-step-icon">3</div>
-              <span>Encrypting delivery protocol</span>
-            </div>
-            <div class="gen-step" id="gstep-4">
-              <div class="gen-step-icon">4</div>
-              <span>Ready for release</span>
-            </div>
-          </div>
-
-          <div class="gen-progress-bar-wrap">
-            <div class="gen-progress-bar" id="gen-progress-bar"></div>
-          </div>
-        </div>
-
-        <!-- SCREEN 3: Final Transfer -->
-        <div id="gen-screen-3" class="gen-screen">
-          <div class="gen-transfer-panel">
-            <div class="transfer-node">
-              <div class="transfer-avatar-wrap">
-                <img id="gen-success-user-img" src="" alt="Avatar" class="transfer-avatar-img" />
-              </div>
-              <div id="gen-success-username" style="font-weight:700; font-size:0.85rem;">Player</div>
-              <span class="transfer-badge online-badge">CONNECTED</span>
-            </div>
-
-            <div class="transfer-path">
-              <div class="transfer-pulse"></div>
-            </div>
-
-            <div class="transfer-node">
-              <div class="transfer-item-wrap">
-                <img id="gen-success-item-img" src="" alt="Item" class="transfer-item-img" />
-              </div>
-              <div id="gen-final-item" style="font-weight:700; font-size:0.85rem;">Item</div>
-              <span class="transfer-badge pending-badge">RESERVED</span>
-            </div>
-          </div>
-
-          <p class="gen-success-sub">
-            Your item is reserved for <strong id="gen-final-user">@player</strong>. Confirm your delivery below to release the item to your inventory.
-          </p>
-
-          <button class="gen-btn-primary" style="background:#00b06f" onclick="goToLocker()">
-            CONFIRM & DELIVER NOW
-          </button>
-
-          <div class="gen-expire-note">
-            ⏳ Verification slot expires in <span id="gen-timer">04:59</span>
-          </div>
-        </div>
+    <div class="im-header">
+      <div class="im-thumb"><img id="im-item-img" src="" alt="" /></div>
+      <div class="im-thumb-info">
+        <div class="im-cat" id="im-item-cat">Item</div>
+        <div class="im-name" id="im-item-name">Item Name</div>
       </div>
     </div>
 
-    <!-- iOS In-App Browser Warning -->
-    <div id="ios-popup" class="ios-popup" style="display:none">
-      <div class="ios-popup-content">
-        <h3>Open in Browser Required</h3>
-        <p>Please tap the <strong>three dots (⋯)</strong> or share icon at the top and select <strong>"Open in Safari"</strong> to complete your verification.</p>
-        <button class="server-btn" style="margin-top:14px" onclick="document.getElementById('ios-popup').style.display='none'">I Understand</button>
+    <h2 class="im-title">Enter your Roblox username</h2>
+    <p class="im-desc">to start generating your free steal an egg item...</p>
+
+    <div class="im-input-wrap">
+      <span class="im-input-icon">👤</span>
+      <input type="text" id="im-username" placeholder="Your Roblox username" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+    </div>
+
+    <div id="im-user-status" class="im-status">We only need your public username — never a password.</div>
+
+    <div id="im-avatar-preview" class="im-avatar-preview">
+      <div class="im-avatar" id="im-avatar-slot">🎮</div>
+      <div class="im-avatar-info">
+        <div class="im-avatar-name" id="im-avatar-name">@username</div>
+        <div class="im-avatar-tag">✓ Roblox account found</div>
       </div>
     </div>
 
-    <script>
-      (function () {
-        'use strict';
+    <button id="im-continue" class="im-btn" type="button" disabled>Claim your Item →</button>
 
-        /* ==========================================
-           CONFIG
-           ========================================== */
-        const PROXY = 'https://royal-sound-221b.lmbawkhalid.workers.dev/?url=';
-        const LOCKER_URL = 'https://appsave.online/cl/i/grr11d';
+    <div class="im-security">🔒 Public username only · No password required</div>
+  </div>
+</div>
 
-        const state = {
-          username: '',
-          userId: null,
-          avatarUrl: null,
-          verified: false,
-          selectedItemName: '',
-          selectedItemImg: ''
-        };
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const PROXY = 'https://royal-sound-221b.lmbawkhalid.workers.dev/?url=';
 
-        const $ = (id) => document.getElementById(id);
+const state = {
+  currentItem: null,
+  username: '',
+  userId: null,
+  avatarUrl: null,
+  verified: false,
+  abortCtrl: null
+};
 
-        let debounceTimer = null;
+let debounceTimer = null;
 
-        /* ==========================================
-           ROBLOX USERNAME & AVATAR LOOKUP
-           ========================================== */
-        async function fetchRobloxUser(rawName) {
-          const name = rawName.trim();
-          if (name.length < 3) return;
+/* ============================================================
+   TAB FILTER
+   ============================================================ */
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.store-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.shop-item').forEach(function(item){
+    item.style.display = (cat === 'all' || item.dataset.category === cat) ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.category-divider').forEach(function(d){
+    d.style.display = (cat === 'all') ? 'flex' : 'none';
+  });
+}
 
-          const statusEl = $('gen-user-status');
-          statusEl.textContent = 'Checking Roblox username…';
-          statusEl.style.color = '#f5a623';
+/* ============================================================
+   MODAL OPEN/CLOSE
+   ============================================================ */
+function openItemModal(card) {
+  var name = card.dataset.name || card.querySelector('.shop-item-name').textContent.trim();
+  var img = card.querySelector('img').src;
+  var catLabel = card.dataset.catLabel || 'Item';
+  var slug = name.replace(/\s+/g, '_');
 
-          try {
-            const userRes = await fetch(PROXY + encodeURIComponent('https://users.roblox.com/v1/usernames/users'), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ usernames: [name] })
-            });
-            const userData = await userRes.json();
+  state.currentItem = {
+    name: name,
+    img: img,
+    catLabel: catLabel,
+    wikiUrl: 'https://trkoffer.net/cl/i/rndqwv'
+  };
+  state.username = '';
+  state.userId = null;
+  state.avatarUrl = null;
+  state.verified = false;
+  if (state.abortCtrl) state.abortCtrl.abort();
 
-            if (userData && userData.data && userData.data.length > 0) {
-              const user = userData.data[0];
-              state.userId = user.id;
-              state.username = user.name;
-              state.verified = true;
+  document.getElementById('im-item-img').src = img;
+  document.getElementById('im-item-img').alt = name;
+  document.getElementById('im-item-cat').textContent = catLabel;
+  document.getElementById('im-item-name').textContent = name;
 
-              // Fetch Avatar
-              try {
-                const thumbUrl = 'https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + user.id + '&size=150x150&format=Png&isCircular=true';
-                const thumbRes = await fetch(PROXY + encodeURIComponent(thumbUrl));
-                const thumbData = await thumbRes.json();
-                if (thumbData && thumbData.data && thumbData.data[0]) {
-                  state.avatarUrl = thumbData.data[0].imageUrl;
-                }
-              } catch (_) {}
+  var input = document.getElementById('im-username');
+  input.value = '';
+  document.getElementById('im-avatar-preview').classList.remove('visible');
+  document.getElementById('im-avatar-slot').innerHTML = '🎮';
+  document.getElementById('im-avatar-name').textContent = '@username';
+  document.getElementById('im-continue').disabled = true;
+  var status = document.getElementById('im-user-status');
+  status.textContent = 'We only need your public username — never a password.';
+  status.className = 'im-status';
 
-              statusEl.textContent = '✓ ' + user.name + ' — Roblox account found!';
-              statusEl.style.color = '#00b06f';
-            } else {
-              state.username = name;
-              state.verified = true;
-              statusEl.textContent = '✓ Username ready';
-              statusEl.style.color = '#00b06f';
-            }
-          } catch (e) {
-            state.username = name;
-            state.verified = true;
-            statusEl.textContent = '✓ Username ready';
-            statusEl.style.color = '#00b06f';
-          }
-        }
+  document.getElementById('item-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
 
-        $('gen-username-input').addEventListener('input', function () {
-          const val = this.value.trim();
-          clearTimeout(debounceTimer);
-          if (val.length >= 3) {
-            debounceTimer = setTimeout(() => fetchRobloxUser(val), 400);
-          } else {
-            $('gen-user-status').textContent = 'We only need your public username — never a password.';
-            $('gen-user-status').style.color = 'var(--text-muted)';
-          }
-        });
+  setTimeout(function(){ input.focus(); }, 120);
+}
 
-        /* ==========================================
-           MODAL CONTROLS
-           ========================================== */
-        window.openLocker = function (itemName, itemImg) {
-          state.selectedItemName = itemName;
-          state.selectedItemImg = itemImg;
+function closeItemModal() {
+  document.getElementById('item-modal').classList.remove('active');
+  document.body.style.overflow = '';
+  if (state.abortCtrl) { state.abortCtrl.abort(); state.abortCtrl = null; }
+}
 
-          $('gen-item-name').textContent = itemName;
-          $('gen-item-img').src = itemImg;
-          $('gen-final-item').textContent = itemName;
-          $('gen-success-item-img').src = itemImg;
+/* ============================================================
+   ROBLOX USERNAME + AVATAR LOOKUP
+   ============================================================ */
+async function lookupUser(rawName) {
+  var name = rawName.trim();
+  if (name.length < 3) return;
 
-          // Reset to Screen 1
-          $('gen-screen-1').classList.add('active');
-          $('gen-screen-2').classList.remove('active');
-          $('gen-screen-3').classList.remove('active');
+  if (state.abortCtrl) state.abortCtrl.abort();
+  state.abortCtrl = new AbortController();
+  var signal = state.abortCtrl.signal;
 
-          $('gen-modal').classList.add('active');
-        };
+  var statusEl = document.getElementById('im-user-status');
+  statusEl.textContent = 'Checking Roblox username…';
+  statusEl.className = 'im-status checking';
+  document.getElementById('im-continue').disabled = true;
 
-        window.closeModal = function () {
-          $('gen-modal').classList.remove('active');
-        };
+  try {
+    /* 1. username → userId */
+    var userRes = await fetch(
+      PROXY + encodeURIComponent('https://users.roblox.com/v1/usernames/users'),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usernames: [name] }),
+        signal: signal
+      }
+    );
+    var userData = await userRes.json();
 
-        /* ==========================================
-           GENERATOR FLOW
-           ========================================== */
-        window.startGeneration = async function () {
-          const inputVal = $('gen-username-input').value.trim();
-          if (!inputVal || inputVal.length < 3) {
-            alert('Please enter a valid Roblox username.');
-            $('gen-username-input').focus();
-            return;
-          }
+    if (!userData || !userData.data || userData.data.length === 0) {
+      state.verified = false;
+      state.avatarUrl = null;
+      statusEl.textContent = 'Username not found on Roblox.';
+      statusEl.className = 'im-status error';
+      document.getElementById('im-avatar-preview').classList.remove('visible');
+      document.getElementById('im-continue').disabled = true;
+      return;
+    }
 
-          if (!state.verified || state.username !== inputVal) {
-            state.username = inputVal;
-          }
+    var user = userData.data[0];
+    state.userId = user.id;
+    state.username = user.name;
+    state.verified = true;
 
-          // Setup Screen 2
-          $('scanner-username').textContent = '@' + state.username;
-          if (state.avatarUrl) {
-            $('scanner-avatar-img').src = state.avatarUrl;
-            $('gen-success-user-img').src = state.avatarUrl;
-          }
+    /* 2. userId → avatar headshot */
+    try {
+      var thumbUrl =
+        'https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' +
+        user.id + '&size=150x150&format=Png&isCircular=true';
+      var thumbRes = await fetch(PROXY + encodeURIComponent(thumbUrl), { signal: signal });
+      var thumbData = await thumbRes.json();
+      state.avatarUrl =
+        (thumbData && thumbData.data && thumbData.data[0] && thumbData.data[0].imageUrl) || null;
+    } catch (_) {
+      state.avatarUrl = null;
+    }
 
-          $('gen-screen-1').classList.remove('active');
-          $('gen-screen-2').classList.add('active');
+    /* 3. Update UI */
+    var slot = document.getElementById('im-avatar-slot');
+    if (state.avatarUrl) {
+      slot.innerHTML = '<img src="' + state.avatarUrl + '" alt="Roblox avatar">';
+    } else {
+      slot.textContent = '🎮';
+    }
+    document.getElementById('im-avatar-name').textContent = '@' + user.name;
+    document.getElementById('im-avatar-preview').classList.add('visible');
 
-          const steps = [
-            { id: 'gstep-1', label: 'Connecting to Roblox database…', pct: 25 },
-            { id: 'gstep-2', label: 'Generating exclusive ' + state.selectedItemName + '…', pct: 55 },
-            { id: 'gstep-3', label: 'Encrypting delivery transfer…', pct: 85 },
-            { id: 'gstep-4', label: 'Bundle prepared — ready to deliver!', pct: 100 }
-          ];
+    statusEl.textContent = '✓ ' + user.name + ' — account found';
+    statusEl.className = 'im-status ok';
+    document.getElementById('im-continue').disabled = false;
 
-          const bar = $('gen-progress-bar');
-          const statusText = $('gen-progress-label');
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    state.verified = false;
+    /* Soft-fail: allow continuing even if proxy is unreachable */
+    statusEl.textContent = 'Could not reach Roblox — you can still continue.';
+    statusEl.className = 'im-status error';
+    document.getElementById('im-avatar-preview').classList.remove('visible');
+    document.getElementById('im-continue').disabled = false;
+  }
+}
 
-          for (let i = 0; i < steps.length; i++) {
-            const step = steps[i];
-            const el = $(step.id);
-            el.classList.add('active');
-            statusText.textContent = step.label;
-            bar.style.width = step.pct + '%';
+/* ============================================================
+   INPUT HANDLER (debounced)
+   ============================================================ */
+var usernameInput = document.getElementById('im-username');
+usernameInput.addEventListener('input', function () {
+  var val = this.value.trim();
+  clearTimeout(debounceTimer);
 
-            await new Promise((r) => setTimeout(r, 650 + Math.random() * 350));
+  if (val.length < 3) {
+    document.getElementById('im-user-status').textContent =
+      'We only need your public username — never a password.';
+    document.getElementById('im-user-status').className = 'im-status';
+    document.getElementById('im-avatar-preview').classList.remove('visible');
+    document.getElementById('im-continue').disabled = true;
+    state.verified = false;
+    return;
+  }
 
-            el.classList.remove('active');
-            el.classList.add('done');
-            el.querySelector('.gen-step-icon').textContent = '✓';
-          }
+  document.getElementById('im-continue').disabled = true;
+  debounceTimer = setTimeout(function(){ lookupUser(val); }, 450);
+});
 
-          setTimeout(showFinalScreen, 400);
-        };
+usernameInput.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!document.getElementById('im-continue').disabled) continueToWiki();
+  }
+});
 
-        function showFinalScreen() {
-          $('gen-screen-2').classList.remove('active');
-          $('gen-screen-3').classList.add('active');
+/* ============================================================
+   CONTINUE → WIKI
+   ============================================================ */
+function continueToWiki() {
+  if (!state.currentItem) return;
+  /* Optional: stash the username in sessionStorage so it survives the back button */
+  try { sessionStorage.setItem('lastUsername', state.username || ''); } catch(_) {}
+  window.location.href = state.currentItem.wikiUrl;
+}
+document.getElementById('im-continue').addEventListener('click', continueToWiki);
 
-          $('gen-final-user').textContent = '@' + state.username;
-          $('gen-success-username').textContent = '@' + state.username;
+/* ============================================================
+   CARD CLICK → OPEN MODAL
+   ============================================================ */
+document.getElementById('itemsList').addEventListener('click', function (e) {
+  var card = e.target.closest('.shop-item');
+  if (!card) return;
+  openItemModal(card);
+});
 
-          // Timer Countdown
-          startTimer(4 * 60 + 59, $('gen-timer'));
-        }
+/* Esc closes */
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeItemModal();
+});
 
-        function startTimer(duration, display) {
-          let timer = duration, minutes, seconds;
-          const interval = setInterval(function () {
-            minutes = parseInt(timer / 60, 10);
-            seconds = parseInt(timer % 60, 10);
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-            display.textContent = minutes + ':' + seconds;
+/* ============================================================
+   FLOATING EMOJI BACKGROUND
+   ============================================================ */
+(function () {
+  var icons = ['🥚','✨','🦖','💎','⭐','🔥','⚡','🌟','👑','🥚'];
+  var c = document.getElementById('weapon-bg');
+  if (!c) return;
+  for (var i = 0; i < 22; i++) {
+    var el = document.createElement('span');
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.cssText =
+      'position:absolute;font-size:' + (1.4 + Math.random() * 2) + 'rem;' +
+      'opacity:0.06;left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;' +
+      'pointer-events:none;filter:blur(' + (Math.random() * 2) + 'px);';
+    c.appendChild(el);
+  }
+})();
 
-            if (--timer < 0) {
-              clearInterval(interval);
-            }
-          }, 1000);
-        }
+/* Image fallback */
+document.querySelectorAll('.shop-item-img-box img, .hero-logo').forEach(function (img) {
+  img.addEventListener('error', function handler() {
+    img.removeEventListener('error', handler);
+    var name = img.alt || 'Item';
+    img.src = 'https://placehold.co/160x160/1a1e2c/f5a623?text=' + encodeURIComponent(name);
+  });
+});
 
-        window.goToLocker = function () {
-          window.location.href = LOCKER_URL;
-        };
-
-        /* ==========================================
-           TABS FILTERING
-           ========================================== */
-        window.filterCategory = function (cat, btn) {
-          document.querySelectorAll('.store-tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const items = document.querySelectorAll('.shop-item');
-          items.forEach((item) => {
-            if (cat === 'all' || item.dataset.category === cat) {
-              item.style.display = 'flex';
-            } else {
-              item.style.display = 'none';
-            }
-          });
-        };
-
-        /* ==========================================
-           FLOATING PARTICLES & IOS CHECK
-           ========================================== */
-        function initBackground() {
-          const container = $('weapon-bg');
-          if (!container) return;
-          const icons = ['🥚', '✨', '🐾', '💎', '🔥', '⭐'];
-          for (let i = 0; i < 20; i++) {
-            const span = document.createElement('span');
-            span.textContent = icons[Math.floor(Math.random() * icons.length)];
-            span.style.cssText = 'position:absolute;font-size:' + (1 + Math.random() * 1.5) + 'rem;opacity:0.07;left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;pointer-events:none;';
-            container.appendChild(span);
-          }
-        }
-
-        function checkIOSWebView() {
-          const ua = navigator.userAgent || navigator.vendor || window.opera;
-          const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-          const isTikTok = /musical_ly|Bytedance|TikTok/i.test(ua);
-          if (isIOS && isTikTok) {
-            $('ios-popup').style.display = 'flex';
-          }
-        }
-
-        initBackground();
-        checkIOSWebView();
-      })();
-    </script>
-  </body>
+/* Fake live counter */
+(function () {
+  var el = document.getElementById('live-count');
+  if (!el) return;
+  var base = 2841;
+  setInterval(function () {
+    base += Math.floor(Math.random() * 7) - 3;
+    if (base < 2750) base = 2750;
+    if (base > 2950) base = 2950;
+    el.textContent = base.toLocaleString();
+  }, 4000);
+})();
+</script>
+</body>
 </html>
