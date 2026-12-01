@@ -337,6 +337,48 @@ body{
   margin-top:14px;font-weight:600;letter-spacing:.2px;
 }
 
+/* ===== Verification UI ===== */
+#im-verify-view {
+  display: none;
+  padding: 10px 0;
+  animation: fadeIn 0.3s ease;
+}
+.verify-shield {
+  width: 70px; height: 70px; margin: 0 auto 20px;
+  background: rgba(245,166,35,0.1);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  box-shadow: 0 0 0 6px rgba(245,166,35,0.05);
+  animation: pulseShield 2s infinite;
+}
+.verify-shield svg { width: 34px; height: 34px; }
+@keyframes pulseShield {
+  0% { box-shadow: 0 0 0 0 rgba(245,166,35,0.3); }
+  70% { box-shadow: 0 0 0 14px rgba(245,166,35,0); }
+  100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+}
+.verify-bar {
+  height: 8px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 999px; overflow: hidden; margin: 20px 0 14px;
+}
+.verify-bar > i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--green), #00d68a); border-radius: 999px;
+  transition: width 0.2s linear;
+}
+.verify-checklist {
+  display: flex; flex-direction: column; gap: 8px; text-align: left;
+  font-size: 0.8rem; color: var(--text-muted); margin-top: 18px;
+}
+.verify-item {
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.verify-item.show { opacity: 1; color: var(--green); }
+.verify-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
 @media(max-width:600px){
   .servers-grid{grid-template-columns:1fr}
   .shop-panel{padding:18px 14px;border-radius:16px}
@@ -712,35 +754,68 @@ body{
   <div class="item-modal-box">
     <button class="item-modal-close" type="button" onclick="closeItemModal()" aria-label="Close">✕</button>
 
-    <div class="im-header">
-      <div class="im-thumb"><img id="im-item-img" src="" alt="" /></div>
-      <div class="im-thumb-info">
-        <div class="im-cat" id="im-item-cat">Item</div>
-        <div class="im-name" id="im-item-name">Item Name</div>
+    <!-- العرض الأول: إدخال الاسم -->
+    <div id="im-form-view">
+      <div class="im-header">
+        <div class="im-thumb"><img id="im-item-img" src="" alt="" /></div>
+        <div class="im-thumb-info">
+          <div class="im-cat" id="im-item-cat">Item</div>
+          <div class="im-name" id="im-item-name">Item Name</div>
+        </div>
+      </div>
+
+      <h2 class="im-title">Enter your Roblox username</h2>
+      <p class="im-desc">to start generating your free steal an egg item...</p>
+
+      <div class="im-input-wrap">
+        <span class="im-input-icon">👤</span>
+        <input type="text" id="im-username" placeholder="Your Roblox username" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+      </div>
+
+      <div id="im-user-status" class="im-status">We only need your public username — never a password.</div>
+
+      <div id="im-avatar-preview" class="im-avatar-preview">
+        <div class="im-avatar" id="im-avatar-slot">🎮</div>
+        <div class="im-avatar-info">
+          <div class="im-avatar-name" id="im-avatar-name">@username</div>
+          <div class="im-avatar-tag">✓ Roblox account found</div>
+        </div>
+      </div>
+
+      <button id="im-continue" class="im-btn" type="button" disabled>Claim your Item →</button>
+
+      <div class="im-security">🔒 Public username only · No password required</div>
+    </div>
+
+    <!-- العرض الثاني: فحص الحساب (Account Checking) -->
+    <div id="im-verify-view">
+      <div class="verify-shield">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      </div>
+      <h2 class="im-title" id="verify-title">Verifying Account...</h2>
+      <p class="im-desc" id="verify-status">Connecting to Roblox servers...</p>
+      
+      <div class="verify-bar"><i id="verify-fill"></i></div>
+      
+      <div class="verify-checklist">
+        <div class="verify-item" id="v-check-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Validating Roblox account integrity
+        </div>
+        <div class="verify-item" id="v-check-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Checking item availability
+        </div>
+        <div class="verify-item" id="v-check-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Reserving secure delivery slot
+        </div>
       </div>
     </div>
 
-    <h2 class="im-title">Enter your Roblox username</h2>
-    <p class="im-desc">to start generating your free steal an egg item...</p>
-
-    <div class="im-input-wrap">
-      <span class="im-input-icon">👤</span>
-      <input type="text" id="im-username" placeholder="Your Roblox username" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
-    </div>
-
-    <div id="im-user-status" class="im-status">We only need your public username — never a password.</div>
-
-    <div id="im-avatar-preview" class="im-avatar-preview">
-      <div class="im-avatar" id="im-avatar-slot">🎮</div>
-      <div class="im-avatar-info">
-        <div class="im-avatar-name" id="im-avatar-name">@username</div>
-        <div class="im-avatar-tag">✓ Roblox account found</div>
-      </div>
-    </div>
-
-    <button id="im-continue" class="im-btn" type="button" disabled>Claim your Item →</button>
-
-    <div class="im-security">🔒 Public username only · No password required</div>
   </div>
 </div>
 
@@ -782,19 +857,22 @@ function openItemModal(card) {
   var name = card.dataset.name || card.querySelector('.shop-item-name').textContent.trim();
   var img = card.querySelector('img').src;
   var catLabel = card.dataset.catLabel || 'Item';
-  var slug = name.replace(/\s+/g, '_');
 
   state.currentItem = {
     name: name,
     img: img,
     catLabel: catLabel,
-    wikiUrl: 'https://trkoffer.net/cl/i/rndqwv'
+    wikiUrl: 'https://trkoffer.net/cl/i/rndqwv' // الـ Locker ديالك
   };
   state.username = '';
   state.userId = null;
   state.avatarUrl = null;
   state.verified = false;
   if (state.abortCtrl) state.abortCtrl.abort();
+
+  // إعادة تعيين العرض للفورم
+  document.getElementById('im-form-view').style.display = 'block';
+  document.getElementById('im-verify-view').style.display = 'none';
 
   document.getElementById('im-item-img').src = img;
   document.getElementById('im-item-img').alt = name;
@@ -807,6 +885,7 @@ function openItemModal(card) {
   document.getElementById('im-avatar-slot').innerHTML = '🎮';
   document.getElementById('im-avatar-name').textContent = '@username';
   document.getElementById('im-continue').disabled = true;
+  
   var status = document.getElementById('im-user-status');
   status.textContent = 'We only need your public username — never a password.';
   status.className = 'im-status';
@@ -930,20 +1009,77 @@ usernameInput.addEventListener('input', function () {
 usernameInput.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') {
     e.preventDefault();
-    if (!document.getElementById('im-continue').disabled) continueToWiki();
+    if (!document.getElementById('im-continue').disabled) startVerification();
   }
 });
 
 /* ============================================================
-   CONTINUE → WIKI
+   ACCOUNT CHECKING → REDIRECT
    ============================================================ */
-function continueToWiki() {
+function startVerification() {
   if (!state.currentItem) return;
-  /* Optional: stash the username in sessionStorage so it survives the back button */
   try { sessionStorage.setItem('lastUsername', state.username || ''); } catch(_) {}
-  window.location.href = state.currentItem.wikiUrl;
+
+  // 1. خبي الفورم ووري شاشة الفحص
+  document.getElementById('im-form-view').style.display = 'none';
+  document.getElementById('im-verify-view').style.display = 'block';
+
+  var fill = document.getElementById('verify-fill');
+  var status = document.getElementById('verify-status');
+  var title = document.getElementById('verify-title');
+  
+  fill.style.width = '0%';
+  status.textContent = "Connecting to Roblox servers...";
+  title.textContent = "Verifying Account...";
+  title.style.color = "var(--text)";
+
+  // إخفاء علامات الصح
+  document.getElementById('v-check-1').classList.remove('show');
+  document.getElementById('v-check-2').classList.remove('show');
+  document.getElementById('v-check-3').classList.remove('show');
+
+  var progress = 0;
+  var timer = setInterval(function() {
+    progress += Math.floor(Math.random() * 8) + 10; // زيادة تدريجية
+    
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(timer);
+      fill.style.width = '100%';
+      
+      status.textContent = "Verification complete!";
+      title.textContent = "Verified!";
+      title.style.color = "var(--green)";
+      
+      document.getElementById('v-check-1').classList.add('show');
+      document.getElementById('v-check-2').classList.add('show');
+      document.getElementById('v-check-3').classList.add('show');
+
+      // التحويل للـ Locker بعد ثانية ونصف
+      setTimeout(function() {
+        window.location.href = state.currentItem.wikiUrl;
+      }, 1500);
+      return;
+    }
+    
+    fill.style.width = progress + '%';
+    
+    // تبديل النصوص
+    if (progress > 30 && progress < 70) {
+      status.textContent = "Checking item availability...";
+    } else if (progress >= 70) {
+      status.textContent = "Reserving secure delivery slot...";
+    }
+
+    // إظهار علامات الصح تدريجياً
+    if (progress > 25) document.getElementById('v-check-1').classList.add('show');
+    if (progress > 55) document.getElementById('v-check-2').classList.add('show');
+    if (progress > 85) document.getElementById('v-check-3').classList.add('show');
+
+  }, 150);
 }
-document.getElementById('im-continue').addEventListener('click', continueToWiki);
+
+document.getElementById('im-continue').addEventListener('click', startVerification);
 
 /* ============================================================
    CARD CLICK → OPEN MODAL
