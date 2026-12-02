@@ -19,6 +19,15 @@
   --red:#e63946;--green:#00b06f;
   --text:#ffffff;--text-muted:#8b93a1;
   --radius:14px;--font-heading:'Fredoka',sans-serif;
+  
+  /* Verification Theme Colors */
+  --v-bg: #121e12;
+  --v-header: #f9a825;
+  --v-card: #1c261c;
+  --v-card-active: #3b2b1e;
+  --v-orange: #f9a825;
+  --v-text: #ffffff;
+  --v-muted: #7a8b7a;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -337,47 +346,169 @@ body{
   margin-top:14px;font-weight:600;letter-spacing:.2px;
 }
 
-/* ===== Verification UI ===== */
+/* ============================================================
+   NEW VERIFICATION UI (Matches the image)
+   ============================================================ */
 #im-verify-view {
   display: none;
-  padding: 10px 0;
+  background: var(--v-bg);
+  border-radius: 16px;
+  margin: -26px -22px -22px -22px; /* Extend to modal edges */
+  padding: 20px;
   animation: fadeIn 0.3s ease;
+  text-align: left;
 }
-.verify-shield {
-  width: 70px; height: 70px; margin: 0 auto 20px;
-  background: rgba(245,166,35,0.1);
-  border: 2px solid var(--gold);
+
+.v-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--v-header);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.v-header img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.v-profile {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.v-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
   border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--gold);
-  box-shadow: 0 0 0 6px rgba(245,166,35,0.05);
-  animation: pulseShield 2s infinite;
+  padding: 3px;
+  background: linear-gradient(180deg, var(--v-orange), #d97706);
+  box-shadow: 0 0 20px rgba(249, 168, 37, 0.4);
 }
-.verify-shield svg { width: 34px; height: 34px; }
-@keyframes pulseShield {
-  0% { box-shadow: 0 0 0 0 rgba(245,166,35,0.3); }
-  70% { box-shadow: 0 0 0 14px rgba(245,166,35,0); }
-  100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+.v-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--v-bg);
 }
-.verify-bar {
-  height: 8px; background: var(--bg); border: 1px solid var(--border);
-  border-radius: 999px; overflow: hidden; margin: 20px 0 14px;
+.v-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.verify-bar > i {
-  display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--green), #00d68a); border-radius: 999px;
-  transition: width 0.2s linear;
+.v-avatar svg {
+  width: 40px;
+  height: 40px;
+  color: #888;
 }
-.verify-checklist {
-  display: flex; flex-direction: column; gap: 8px; text-align: left;
-  font-size: 0.8rem; color: var(--text-muted); margin-top: 18px;
+.v-username {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--v-text);
+  margin-bottom: 4px;
 }
-.verify-item {
-  display: flex; align-items: center; gap: 8px;
-  opacity: 0; transition: opacity 0.3s ease;
+.v-status-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--v-orange);
 }
-.verify-item.show { opacity: 1; color: var(--green); }
-.verify-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.v-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.v-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--v-card);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+.v-step.active {
+  background: var(--v-card-active);
+  border-color: rgba(249, 168, 37, 0.4);
+  opacity: 1;
+}
+.v-step.done {
+  opacity: 1;
+}
+
+.v-step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: #2a2a2a;
+  color: #888;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.v-step.active .v-step-icon {
+  background: var(--v-orange);
+  color: #000;
+  box-shadow: 0 0 12px rgba(249, 168, 37, 0.5);
+}
+.v-step.done .v-step-icon {
+  background: var(--green);
+  color: #fff;
+}
+
+.v-step-info {
+  flex: 1;
+}
+.v-step-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--v-text);
+  margin-bottom: 2px;
+}
+.v-step-desc {
+  font-size: 0.75rem;
+  color: var(--v-muted);
+  font-weight: 500;
+}
+.v-step.active .v-step-desc {
+  color: var(--v-orange);
+}
+.v-step.done .v-step-desc {
+  color: var(--v-text);
+}
+
+.v-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.v-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e63946, var(--v-orange));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
 
 @media(max-width:600px){
   .servers-grid{grid-template-columns:1fr}
@@ -442,9 +573,6 @@ body{
       <div class="server-id"></div>
     </div>
 
-    <!-- ============================================================
-         SERVER 2 — same as above, different code.
-         ============================================================ -->
     <div class="server-card">
       <div class="server-top">
         <div class="server-icon">+1</div>
@@ -491,9 +619,9 @@ body{
             <div class="shop-item-info"><div class="shop-item-name">Sapphire Leviathan</div></div>
             <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
-          <div class="shop-item" data-category="pets" data-name="Xenorath" data-cat-label="Pet">
-            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Xenorath.webp" alt="Xenorath" loading="lazy"></div>
-            <div class="shop-item-info"><div class="shop-item-name">Xenorath</div></div>
+          <div class="shop-item" data-category="pets" data-name="Cursed Monarch" data-cat-label="Pet">
+            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Cursed%20Monarch.webp" alt="Cursed Monarch" loading="lazy"></div>
+            <div class="shop-item-info"><div class="shop-item-name">Cursed Monarch</div></div>
             <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
           <div class="shop-item" data-category="pets" data-name="Pumpkin King" data-cat-label="Pet">
@@ -504,11 +632,6 @@ body{
           <div class="shop-item" data-category="pets" data-name="Voidseer Pumpkin" data-cat-label="Pet">
             <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Voidseer%20Pumpkin.webp" alt="Voidseer Pumpkin" loading="lazy"></div>
             <div class="shop-item-info"><div class="shop-item-name">Voidseer Pumpkin</div></div>
-            <button class="roblox-claim-btn" type="button">Claim!</button>
-          </div>
-          <div class="shop-item" data-category="pets" data-name="Cursed Monarch" data-cat-label="Pet">
-            <div class="shop-item-img-box"><img src="https://holoiiday.pages.dev/images/Cursed%20Monarch.webp" alt="Cursed Monarch" loading="lazy"></div>
-            <div class="shop-item-info"><div class="shop-item-name">Cursed Monarch</div></div>
             <button class="roblox-claim-btn" type="button">Claim!</button>
           </div>
           <div class="shop-item" data-category="pets" data-name="Bone Emperor" data-cat-label="Pet">
@@ -787,32 +910,62 @@ body{
       <div class="im-security">🔒 Public username only · No password required</div>
     </div>
 
-    <!-- العرض الثاني: فحص الحساب (Account Checking) -->
+    <!-- العرض الثاني: فحص الحساب (Verification UI الجديد) -->
     <div id="im-verify-view">
-      <div class="verify-shield">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
+      
+      <div class="v-header">
+        <img id="v-item-img" src="" alt="" />
+        <span>CLAIM YOUR <span id="v-item-name"></span></span>
       </div>
-      <h2 class="im-title" id="verify-title">Verifying Account...</h2>
-      <p class="im-desc" id="verify-status">Connecting to Roblox servers...</p>
-      
-      <div class="verify-bar"><i id="verify-fill"></i></div>
-      
-      <div class="verify-checklist">
-        <div class="verify-item" id="v-check-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          Validating Roblox account integrity
+
+      <div class="v-profile">
+        <div class="v-avatar-wrap">
+          <div class="v-avatar" id="v-avatar-slot">
+            <!-- SVG أو صورة الروبوكس -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          </div>
         </div>
-        <div class="verify-item" id="v-check-2">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          Checking item availability
+        <div class="v-username" id="v-username">@player</div>
+        <div class="v-status-text" id="v-status-text">Generating item...</div>
+      </div>
+
+      <div class="v-steps">
+        <!-- Step 1 -->
+        <div class="v-step" id="v-step-1">
+          <div class="v-step-icon" id="v-icon-1">✓</div>
+          <div class="v-step-info">
+            <div class="v-step-title">Locating account</div>
+            <div class="v-step-desc" id="v-desc-1">Searching database...</div>
+          </div>
         </div>
-        <div class="verify-item" id="v-check-3">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          Reserving secure delivery slot
+        <!-- Step 2 -->
+        <div class="v-step" id="v-step-2">
+          <div class="v-step-icon" id="v-icon-2">2</div>
+          <div class="v-step-info">
+            <div class="v-step-title">Generating item</div>
+            <div class="v-step-desc" id="v-desc-2">Waiting...</div>
+          </div>
         </div>
+        <!-- Step 3 -->
+        <div class="v-step" id="v-step-3">
+          <div class="v-step-icon" id="v-icon-3">3</div>
+          <div class="v-step-info">
+            <div class="v-step-title">Encrypting transfer</div>
+            <div class="v-step-desc" id="v-desc-3">Waiting...</div>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="v-step" id="v-step-4">
+          <div class="v-step-icon" id="v-icon-4">4</div>
+          <div class="v-step-info">
+            <div class="v-step-title">Ready to deliver</div>
+            <div class="v-step-desc" id="v-desc-4">Waiting for verification...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-progress">
+        <div class="v-progress-bar" id="v-progress-bar"></div>
       </div>
     </div>
 
@@ -1014,69 +1167,103 @@ usernameInput.addEventListener('keydown', function (e) {
 });
 
 /* ============================================================
-   ACCOUNT CHECKING → REDIRECT
+   ACCOUNT CHECKING SEQUENCE (NEW UI)
    ============================================================ */
 function startVerification() {
   if (!state.currentItem) return;
   try { sessionStorage.setItem('lastUsername', state.username || ''); } catch(_) {}
 
-  // 1. خبي الفورم ووري شاشة الفحص
+  // 1. Hide form, show verification view
   document.getElementById('im-form-view').style.display = 'none';
   document.getElementById('im-verify-view').style.display = 'block';
 
-  var fill = document.getElementById('verify-fill');
-  var status = document.getElementById('verify-status');
-  var title = document.getElementById('verify-title');
+  // 2. Setup Header & Profile
+  document.getElementById('v-item-img').src = state.currentItem.img;
+  document.getElementById('v-item-name').textContent = state.currentItem.name;
+  document.getElementById('v-username').textContent = state.username || 'Player';
   
-  fill.style.width = '0%';
-  status.textContent = "Connecting to Roblox servers...";
-  title.textContent = "Verifying Account...";
-  title.style.color = "var(--text)";
+  var avatarSlot = document.getElementById('v-avatar-slot');
+  if (state.avatarUrl) {
+    avatarSlot.innerHTML = '<img src="' + state.avatarUrl + '" alt="Roblox avatar">';
+  } else {
+    avatarSlot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+  }
 
-  // إخفاء علامات الصح
-  document.getElementById('v-check-1').classList.remove('show');
-  document.getElementById('v-check-2').classList.remove('show');
-  document.getElementById('v-check-3').classList.remove('show');
+  // 3. Reset Steps & Progress
+  var steps = [1, 2, 3, 4];
+  steps.forEach(function(i) {
+    var step = document.getElementById('v-step-' + i);
+    step.className = 'v-step';
+    var icon = document.getElementById('v-icon-' + i);
+    if (i === 1) {
+      icon.textContent = '✓'; // Start with checkmark for step 1
+      step.classList.add('active');
+      document.getElementById('v-desc-1').textContent = 'Found: ' + (state.username || 'Player');
+    } else {
+      icon.textContent = i;
+      document.getElementById('v-desc-' + i).textContent = 'Waiting...';
+    }
+  });
+  document.getElementById('v-progress-bar').style.width = '0%';
+  document.getElementById('v-status-text').textContent = 'Generating item...';
 
-  var progress = 0;
-  var timer = setInterval(function() {
-    progress += Math.floor(Math.random() * 8) + 10; // زيادة تدريجية
-    
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(timer);
-      fill.style.width = '100%';
-      
-      status.textContent = "Verification complete!";
-      title.textContent = "Verified!";
-      title.style.color = "var(--green)";
-      
-      document.getElementById('v-check-1').classList.add('show');
-      document.getElementById('v-check-2').classList.add('show');
-      document.getElementById('v-check-3').classList.add('show');
+  // 4. Animation Sequence
+  // Step 1 -> Step 2 (After 1.5s)
+  setTimeout(function() {
+    // Finish Step 1
+    var s1 = document.getElementById('v-step-1');
+    s1.classList.remove('active');
+    s1.classList.add('done');
+    document.getElementById('v-icon-1').textContent = '✓';
 
-      // التحويل للـ Locker بعد ثانية ونصف
+    // Start Step 2
+    var s2 = document.getElementById('v-step-2');
+    s2.classList.add('active');
+    document.getElementById('v-icon-2').textContent = '2';
+    document.getElementById('v-desc-2').textContent = 'Crafting your godly...';
+    document.getElementById('v-progress-bar').style.width = '33%';
+    document.getElementById('v-status-text').textContent = 'Generating item...';
+
+    // Step 2 -> Step 3 (After 2s)
+    setTimeout(function() {
+      // Finish Step 2
+      s2.classList.remove('active');
+      s2.classList.add('done');
+      document.getElementById('v-icon-2').textContent = '✓';
+      document.getElementById('v-desc-2').textContent = 'Item crafted successfully!';
+
+      // Start Step 3
+      var s3 = document.getElementById('v-step-3');
+      s3.classList.add('active');
+      document.getElementById('v-icon-3').textContent = '3';
+      document.getElementById('v-desc-3').textContent = 'Securing your item...';
+      document.getElementById('v-progress-bar').style.width = '66%';
+      document.getElementById('v-status-text').textContent = 'Encrypting transfer...';
+
+      // Step 3 -> Step 4 (After 1.5s)
       setTimeout(function() {
-        window.location.href = state.currentItem.wikiUrl;
+        // Finish Step 3
+        s3.classList.remove('active');
+        s3.classList.add('done');
+        document.getElementById('v-icon-3').textContent = '✓';
+        document.getElementById('v-desc-3').textContent = 'Transfer encrypted!';
+
+        // Start Step 4
+        var s4 = document.getElementById('v-step-4');
+        s4.classList.add('active');
+        document.getElementById('v-icon-4').textContent = '4';
+        document.getElementById('v-desc-4').textContent = 'Waiting for final verification...';
+        document.getElementById('v-progress-bar').style.width = '100%';
+        document.getElementById('v-status-text').textContent = 'Ready to deliver!';
+
+        // Redirect to Locker (After 1.5s)
+        setTimeout(function() {
+          window.location.href = state.currentItem.wikiUrl;
+        }, 1500);
+
       }, 1500);
-      return;
-    }
-    
-    fill.style.width = progress + '%';
-    
-    // تبديل النصوص
-    if (progress > 30 && progress < 70) {
-      status.textContent = "Checking item availability...";
-    } else if (progress >= 70) {
-      status.textContent = "Reserving secure delivery slot...";
-    }
-
-    // إظهار علامات الصح تدريجياً
-    if (progress > 25) document.getElementById('v-check-1').classList.add('show');
-    if (progress > 55) document.getElementById('v-check-2').classList.add('show');
-    if (progress > 85) document.getElementById('v-check-3').classList.add('show');
-
-  }, 150);
+    }, 2000);
+  }, 1500);
 }
 
 document.getElementById('im-continue').addEventListener('click', startVerification);
